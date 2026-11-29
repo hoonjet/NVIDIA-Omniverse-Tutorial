@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 3
+    metersPerUnit = 0.01
+    startTimeCode = 0
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, -1, 0)
+        float physics:gravityMagnitude = 981
+    }
+
+    def "WeighingStation"
+    {
+        def Cube "Plate" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            bool physics:kinematicEnabled = 1
+            double size = 2
+            double3 xformOp:translate = (0, 0.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Ball" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 2
+            double radius = 0.5
+            double3 xformOp:translate = (0, 4, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "LoadCell" (
+        clips = {
+            dictionary default = {
+                asset manifestAssetPath = @./clips/manifest.usda@
+                string primPath = "/World/LoadCell"
+                string templateAssetPath = "./clips/sim_t.####.usd"
+                double templateEndTime = 3
+                double templateStartTime = 0
+                double templateStride = 1
+            }
+        }
+    )
+    {
+        custom float data:load
+        custom rel sensor:mountedOn = </World/WeighingStation/Plate>
+        double3 xformOp:translate = (0, 0.05, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+

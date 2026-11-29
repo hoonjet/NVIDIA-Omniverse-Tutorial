@@ -1,0 +1,16 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    startTimeCode = 2
+    endTimeCode = 2
+)
+
+def Xform "World"
+{
+    def Xform "LoadCell"
+    {
+        custom float data:load.timeSamples = {
+            2: 19.6200,
+        }
+    }
+}
